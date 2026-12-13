@@ -12,12 +12,17 @@ import { ProcessPage } from './components/ProcessPage';
 import { ServicesSection } from './components/ServicesSection';
 import { TechStackSection } from './components/TechStackSection';
 import { SERVICE_TITLES } from './data/portfolioData';
-import { resolvePageFromHash, type ActivePage } from './utils/navigationLogic';
+import {
+  buildNavigationUrl,
+  resolvePageFromHash,
+  resolvePageFromLocation,
+  type ActivePage,
+} from './utils/navigationLogic';
 
 export default function App() {
   const [activePage, setActivePage] = useState<ActivePage>(() =>
     typeof window !== 'undefined'
-      ? resolvePageFromHash(window.location.hash)
+      ? resolvePageFromLocation(window.location.pathname, window.location.hash)
       : 'home'
   );
   const [selectedService, setSelectedService] = useState<string>(
@@ -25,12 +30,18 @@ export default function App() {
   );
 
   useEffect(() => {
-    function handleHashChange() {
-      setActivePage(resolvePageFromHash(window.location.hash));
+    function syncPageFromUrl() {
+      setActivePage(
+        resolvePageFromLocation(window.location.pathname, window.location.hash)
+      );
     }
 
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncPageFromUrl);
+    window.addEventListener('popstate', syncPageFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncPageFromUrl);
+      window.removeEventListener('popstate', syncPageFromUrl);
+    };
   }, []);
 
   function scrollToSection(sectionId: string) {
@@ -46,10 +57,12 @@ export default function App() {
 
   function handleNavigate(href: string) {
     const nextPage = resolvePageFromHash(href);
-    const cleanId = href.replace(/^#/, '') || 'top';
+    const cleanId = href.replace(/^[#/]+/, '') || 'top';
+    const nextUrl = buildNavigationUrl(href);
+    const currentUrl = `${window.location.pathname}${window.location.hash}`;
 
-    if (window.location.hash !== href) {
-      window.history.pushState(null, '', href);
+    if (currentUrl !== nextUrl) {
+      window.history.pushState(null, '', nextUrl);
     }
 
     if (nextPage !== activePage) {
@@ -120,7 +133,7 @@ export default function App() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22, ease: EASE_SMOOTH }}
               >
-                <Hero />
+                <Hero onSelectService={handleSelectServiceAndScroll} />
                 <ServicesSection
                   onSelectService={handleSelectServiceAndScroll}
                 />

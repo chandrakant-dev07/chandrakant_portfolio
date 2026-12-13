@@ -58,18 +58,17 @@ export function AboutSection({ onViewProcess, onContact }: AboutSectionProps) {
             </h2>
 
             <p className="mt-5 text-base text-[#A8CCF5] leading-relaxed">
-              I&apos;m Chandrakant—a Supply Chain Data Analyst, AI Business
-              Automation Specialist, and Web Developer with a postgraduate
-              background in computer applications (BCA &amp; MCA) and
-              certification in Supply Chain Management.
+              I&apos;m Chandrakant Sonawane—a Supply Chain Data Analyst, AI Business
+              Automation Specialist, Web Developer, and Digital Marketing
+              partner with a postgraduate background in computer applications
+              (BCA &amp; MCA) and certification in Supply Chain Management.
             </p>
 
             <p className="mt-4 text-base text-[#A8CCF5] leading-relaxed">
-              Most growing sellers and wholesalers lose hours every week to
-              disconnected spreadsheets, late stockout warnings, and manual
-              order tracking. My focus is building clean, reliable automation
-              and reporting systems—alongside fast local business websites—that
-              save time immediately and stay simple for your team to run.
+              Beyond automating inventory tracking and weekly Power BI reports,
+              I handle complete website building, ongoing website maintenance,
+              and results-focused digital marketing so your operations and
+              online growth work together seamlessly.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

@@ -6,6 +6,7 @@ import {
   FileSpreadsheet,
   Globe,
   GraduationCap,
+  Megaphone,
   Table2,
   Truck,
 } from 'lucide-react';
@@ -27,8 +28,10 @@ function getStackIcon(name: string) {
       return <FileSpreadsheet className="w-4 h-4 text-[#34D399] shrink-0" aria-hidden="true" />;
     case 'AI Automation Tools':
       return <Bot className={cls} aria-hidden="true" />;
-    case 'Web Development':
+    case 'Website Building & Handling':
       return <Globe className={cls} aria-hidden="true" />;
+    case 'Digital Marketing & SEO':
+      return <Megaphone className="w-4 h-4 text-[#34D399] shrink-0" aria-hidden="true" />;
     case 'Supply Chain Management':
       return <Truck className="w-4 h-4 text-[#34D399] shrink-0" aria-hidden="true" />;
     default:

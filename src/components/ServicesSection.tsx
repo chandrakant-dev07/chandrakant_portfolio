@@ -4,6 +4,7 @@ import {
   Bot,
   Boxes,
   Globe,
+  Megaphone,
   Workflow,
 } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../data/portfolioData';
@@ -26,6 +27,8 @@ function ServiceIcon({ name }: { name: ServiceItem['iconName'] }) {
       return <Bot className={iconClass} aria-hidden="true" />;
     case 'globe':
       return <Globe className={iconClass} aria-hidden="true" />;
+    case 'megaphone':
+      return <Megaphone className={iconClass} aria-hidden="true" />;
   }
 }
 
@@ -41,24 +44,20 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
             Services
           </p>
           <h2 className="mt-2 text-[clamp(1.75rem,3vw,2.35rem)] font-bold text-[#E0F2FE] tracking-tight leading-tight [text-wrap:balance]">
-            Practical Data, Automation &amp; Web Solutions Built for Real Operations
+            Practical Data, Automation, Web &amp; Digital Marketing Solutions
           </h2>
           <p className="mt-3 text-base text-[#A8CCF5] leading-relaxed">
-            Every system is designed to replace repetitive manual work, surface clear numbers for daily decisions, and scale with your order volume.
+            Every system and campaign is built to eliminate manual work, keep your website fast and updated, and grow consistent online inquiries.
           </p>
         </Reveal>
 
-        {/* Asymmetric 6-column Bento Grid with Staggered Reveal & Subtle Hover Lift */}
+        {/* Balanced 3x2 Responsive Grid with Staggered Reveal & Subtle Hover Lift */}
         <StaggerGrid
           staggerDelay={0.07}
-          className="mt-10 grid grid-cols-1 md:grid-cols-6 gap-6"
+          className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {SERVICES.map((service) => (
-            <StaggerItem
-              key={service.id}
-              hoverLift
-              className={service.featuredSpan ? 'md:col-span-3' : 'md:col-span-2'}
-            >
+            <StaggerItem key={service.id} hoverLift>
               <article className="h-full bg-[#0D1628] border border-[#1E3356] hover:border-[#3B82F6]/60 rounded-xl p-6 sm:p-7 transition-colors duration-150 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-5">

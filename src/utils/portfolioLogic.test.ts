@@ -9,10 +9,24 @@ import {
   filterSkusByStatus,
   summarizeInventory,
 } from './inventoryLogic';
-import { buildWhatsAppInquiryUrl, validateInquiryForm } from './contactValidation';
-import { filterItemsByCategory, resolvePageFromHash } from './navigationLogic';
-import { CASE_STUDY_SKUS, SERVICE_TITLES } from '../data/portfolioData';
-import { FAQ_ITEMS } from '../data/pagesData';
+import {
+  buildMailtoInquiryUrl,
+  buildWhatsAppInquiryUrl,
+  validateInquiryForm,
+} from './contactValidation';
+import {
+  buildNavigationUrl,
+  filterItemsByCategory,
+  resolvePageFromHash,
+  resolvePageFromLocation,
+} from './navigationLogic';
+import {
+  CASE_STUDY_SKUS,
+  ENGAGEMENT_MODELS,
+  HERO_WORK_GALLERY,
+  SERVICE_TITLES,
+} from '../data/portfolioData';
+import { FAQ_ITEMS, PROCESS_TRACKS } from '../data/pagesData';
 
 test('calculateReorderPoint computes velocity * leadTime + safetyStock', () => {
   assert.equal(calculateReorderPoint(14, 6, 40), 124);
@@ -108,9 +122,51 @@ test('resolvePageFromHash routes Process, FAQ, and Home section hashes cleanly',
   assert.equal(resolvePageFromHash(''), 'home');
 });
 
+test('resolvePageFromLocation and buildNavigationUrl support clean Vercel SPA paths', () => {
+  assert.equal(resolvePageFromLocation('/process', ''), 'process');
+  assert.equal(resolvePageFromLocation('/process/', ''), 'process');
+  assert.equal(resolvePageFromLocation('/faq', ''), 'faq');
+  assert.equal(resolvePageFromLocation('/', '#process'), 'process');
+  assert.equal(resolvePageFromLocation('/', '#services'), 'home');
+  assert.equal(resolvePageFromLocation('/unknown', ''), 'home');
+
+  assert.equal(buildNavigationUrl('#top'), '/');
+  assert.equal(buildNavigationUrl('#process'), '/process');
+  assert.equal(buildNavigationUrl('#faq'), '/faq');
+  assert.equal(buildNavigationUrl('#services'), '/#services');
+});
+
+test('buildMailtoInquiryUrl builds pre-filled mailto link for static deployments', () => {
+  const mailtoUrl = buildMailtoInquiryUrl('sonawanechandrakant28@gmail.com', {
+    name: 'Priya Sharma',
+    businessName: 'Deccan Home Goods',
+    service: SERVICE_TITLES[1],
+    projectDetails: 'Need weekly Power BI dashboard for 350 SKUs.',
+  });
+
+  assert.ok(mailtoUrl.startsWith('mailto:sonawanechandrakant28@gmail.com?subject='));
+  assert.ok(mailtoUrl.includes(encodeURIComponent('Deccan Home Goods')));
+  assert.ok(mailtoUrl.includes(encodeURIComponent('Priya Sharma')));
+});
+
 test('filterItemsByCategory returns all or matching FAQ category items', () => {
   assert.equal(filterItemsByCategory(FAQ_ITEMS, 'All').length, FAQ_ITEMS.length);
   const biItems = filterItemsByCategory(FAQ_ITEMS, 'Inventory & Power BI');
   assert.ok(biItems.length >= 2);
   assert.ok(biItems.every((item) => item.category === 'Inventory & Power BI'));
+});
+
+test('HERO_WORK_GALLERY showcases 4 distinct work photos mapped to valid services', () => {
+  assert.equal(HERO_WORK_GALLERY.length, 4);
+  const uniqueImages = new Set(HERO_WORK_GALLERY.map((item) => item.imageSrc));
+  assert.equal(uniqueImages.size, 4);
+  for (const photo of HERO_WORK_GALLERY) {
+    assert.ok(SERVICE_TITLES.includes(photo.serviceTitle));
+  }
+  for (const model of ENGAGEMENT_MODELS) {
+    assert.ok(SERVICE_TITLES.includes(model.defaultService));
+  }
+  for (const track of PROCESS_TRACKS) {
+    assert.ok(SERVICE_TITLES.includes(track.defaultService));
+  }
 });

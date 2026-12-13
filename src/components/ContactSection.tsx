@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { CONTACT_INFO, SERVICE_TITLES } from '../data/portfolioData';
 import {
+  buildMailtoInquiryUrl,
   buildWhatsAppInquiryUrl,
   validateInquiryForm,
   type InquiryFormData,
@@ -271,6 +272,17 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                   >
                     <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Send Summary on WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={buildMailtoInquiryUrl(
+                      CONTACT_INFO.email,
+                      submittedInquiry
+                    )}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-lg bg-[#2563EB] hover:bg-[#3B82F6] text-[#F0F9FF] text-sm font-semibold transition-colors whitespace-nowrap"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Send via Email</span>
                   </a>
 
                   <button

@@ -82,7 +82,7 @@ export const PROCESS_TRACKS: readonly ProcessTrack[] = [
     tagline:
       'For local shops, clinics, distributors, and service businesses turning online visitors into WhatsApp & phone leads.',
     totalTimeline: 'Typical Delivery: 7 – 12 Days',
-    defaultService: 'Local Business Website Development',
+    defaultService: 'Website Building & Ongoing Website Handling',
     steps: [
       {
         number: '01.',

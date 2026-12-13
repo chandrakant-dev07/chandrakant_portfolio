@@ -40,9 +40,27 @@ export interface ServiceItem {
   title: string;
   description: string;
   deliverable: string;
-  iconName: 'boxes' | 'barChart' | 'workflow' | 'bot' | 'globe';
+  iconName: 'boxes' | 'barChart' | 'workflow' | 'bot' | 'globe' | 'megaphone';
   featuredSpan: boolean;
 }
+
+export interface HeroWorkPhoto {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  imageSrc: string;
+  imageAlt: string;
+  serviceTitle: string;
+}
+
+export const GENERATED_ASSETS = {
+  heroImage: '/src/assets/images/hero_dark_supply_chain_1797172555376.jpg',
+  workWebsiteBuilding: '/src/assets/images/work_website_building_1797179302723.jpg',
+  workWebsiteHandling: '/src/assets/images/work_website_handling_1797179302379.jpg',
+  workDigitalMarketing: '/src/assets/images/work_digital_marketing_1797179302833.jpg',
+  caseStudyPreview: '/src/assets/images/case_study_dashboard_preview_1797170607282.jpg',
+} as const;
 
 export const SERVICES: readonly ServiceItem[] = [
   {
@@ -53,7 +71,7 @@ export const SERVICES: readonly ServiceItem[] = [
       'Weekly stock updates, SKU catalog cleanup, reorder point tracking, and return management for Amazon, Flipkart, and Shopify sellers to eliminate costly stockouts.',
     deliverable: 'SKU Hygiene · Reorder Thresholds · Marketplace Sync',
     iconName: 'boxes',
-    featuredSpan: true,
+    featuredSpan: false,
   },
   {
     id: 'weekly-reporting',
@@ -63,7 +81,7 @@ export const SERVICES: readonly ServiceItem[] = [
       'Transform messy raw spreadsheets into automated, self-updating Power BI, Excel, and Google Sheets dashboards tracking sales trends, profit margins, and supplier delays.',
     deliverable: 'Power BI Executive Views · Automated Weekly Refresh',
     iconName: 'barChart',
-    featuredSpan: true,
+    featuredSpan: false,
   },
   {
     id: 'workflow-automation',
@@ -86,18 +104,75 @@ export const SERVICES: readonly ServiceItem[] = [
     featuredSpan: false,
   },
   {
-    id: 'local-business-websites',
+    id: 'website-building-handling',
     number: '05.',
-    title: 'Local Business Website Development',
+    title: 'Website Building & Ongoing Website Handling',
     description:
-      'Fast, mobile-friendly, SEO-ready websites tailored for local shops, clinics, distributors, and service businesses to attract more customers online.',
-    deliverable: 'Mobile-First Speed · Local SEO · WhatsApp Lead Flow',
+      'Fast, mobile-friendly, SEO-ready websites built for shops, clinics, distributors, and brands—paired with ongoing website handling, updates, hosting, speed, and security care.',
+    deliverable: 'Custom Websites · Ongoing Updates · Uptime & Speed',
     iconName: 'globe',
+    featuredSpan: false,
+  },
+  {
+    id: 'digital-marketing-growth',
+    number: '06.',
+    title: 'Digital Marketing & Online Growth',
+    description:
+      'Data-backed local SEO, Google Business Profile optimization, targeted ad campaign setup, and conversion analytics that turn online traffic into steady customer inquiries.',
+    deliverable: 'Local SEO · Campaign Analytics · Lead Funnels',
+    iconName: 'megaphone',
     featuredSpan: false,
   },
 ] as const;
 
 export const SERVICE_TITLES = SERVICES.map((s) => s.title);
+
+export const HERO_WORK_GALLERY: readonly HeroWorkPhoto[] = [
+  {
+    id: 'supply-chain-automation',
+    title: 'Supply Chain & Data',
+    subtitle: 'Warehouse & Inventory Systems',
+    description:
+      'Automated inventory tracking, reorder alerts, and weekly Power BI executive reporting for wholesalers and e-commerce sellers.',
+    imageSrc: GENERATED_ASSETS.heroImage,
+    imageAlt:
+      'Dark architectural supply chain operations command desk overlooking an illuminated automated warehouse with analytics charts',
+    serviceTitle: 'E-Commerce Inventory & Catalog Management',
+  },
+  {
+    id: 'website-building',
+    title: 'Website Building',
+    subtitle: 'Custom Business Websites',
+    description:
+      'Responsive, fast-loading, conversion-focused websites designed and developed for local businesses, distributors, and growing brands.',
+    imageSrc: GENERATED_ASSETS.workWebsiteBuilding,
+    imageAlt:
+      'Dark web development workstation showing modern responsive business website layouts on an ultrawide display and mobile screen',
+    serviceTitle: 'Website Building & Ongoing Website Handling',
+  },
+  {
+    id: 'website-handling',
+    title: 'Website Handling',
+    subtitle: 'Updates, Speed & Uptime Care',
+    description:
+      'End-to-end website management covering content updates, performance tuning, hosting management, backups, and security monitoring.',
+    imageSrc: GENERATED_ASSETS.workWebsiteHandling,
+    imageAlt:
+      'Dark website operations desk with dual monitors displaying site speed curves, 99.98% uptime metrics, and content management dashboards',
+    serviceTitle: 'Website Building & Ongoing Website Handling',
+  },
+  {
+    id: 'digital-marketing',
+    title: 'Digital Marketing',
+    subtitle: 'SEO, Campaigns & Lead Growth',
+    description:
+      'Measurable digital marketing strategy combining local search optimization, ad performance tracking, and conversion funnel reporting.',
+    imageSrc: GENERATED_ASSETS.workDigitalMarketing,
+    imageAlt:
+      'Dark digital marketing studio workspace showing campaign growth charts, search ranking metrics, and conversion funnel analytics',
+    serviceTitle: 'Digital Marketing & Online Growth',
+  },
+] as const;
 
 export const CASE_STUDY_SKUS: readonly SkuInventoryInput[] = [
   {
@@ -235,9 +310,9 @@ export const TECH_STACK_ITEMS = [
   { name: 'Microsoft Excel', category: 'Modeling & Macros' },
   { name: 'Google Sheets', category: 'Live Operations' },
   { name: 'AI Automation Tools', category: 'Workflow Intelligence' },
-  { name: 'Web Development', category: 'Fast B2B Websites' },
-  { name: 'Supply Chain Management', category: 'Certified Domain' },
-  { name: 'BCA & MCA', category: 'Postgraduate CS' },
+  { name: 'Website Building & Handling', category: 'Dev, Hosting & Care' },
+  { name: 'Digital Marketing & SEO', category: 'Ads & Lead Growth' },
+  { name: 'Supply Chain · BCA & MCA', category: 'Certified Postgraduate' },
 ] as const;
 
 export const ENGAGEMENT_MODELS = [
@@ -246,11 +321,11 @@ export const ENGAGEMENT_MODELS = [
     label: 'Ongoing Partnership',
     title: 'Monthly Operations Retainer',
     description:
-      'Ideal for e-commerce brands and distributors needing ongoing weekly reporting, inventory tracking, and automation maintenance.',
+      'Ideal for e-commerce brands and distributors needing ongoing weekly reporting, inventory tracking, website handling, and digital marketing support.',
     highlights: [
       'Weekly Power BI & Google Sheets KPI refresh with variance commentary',
       'Continuous SKU catalog hygiene, reorder threshold tuning, and returns reconciliation',
-      'Proactive maintenance of Python, SQL, and AI automation pipelines',
+      'Ongoing website handling, content updates, uptime monitoring, and digital marketing tracking',
       'Direct WhatsApp & email priority support for urgent operational requests',
     ],
     ctaLabel: 'Inquire About Monthly Retainer',
@@ -262,20 +337,15 @@ export const ENGAGEMENT_MODELS = [
     label: 'Fixed-Scope Delivery',
     title: 'One-Time Project / Website Build',
     description:
-      'Ideal for local business websites, custom dashboards, or one-time data cleanup and AI workflow setups.',
+      'Ideal for custom business websites, dashboards, digital marketing campaign setups, or one-time data cleanup and AI workflows.',
     highlights: [
       'End-to-end custom dashboard build or legacy spreadsheet migration to SQL/Sheets',
       'Turnkey AI document/invoice extraction or automated inquiry handling setup',
-      'Fast, mobile-responsive, SEO-ready local business website with WhatsApp lead capture',
+      'Fast, mobile-responsive, SEO-ready business website with WhatsApp lead capture',
       'Complete documentation and team handover walkthrough upon launch',
     ],
     ctaLabel: 'Start a One-Time Project',
-    defaultService: 'Local Business Website Development',
+    defaultService: 'Website Building & Ongoing Website Handling',
     accent: 'emerald' as const,
   },
 ] as const;
-
-export const GENERATED_ASSETS = {
-  heroImage: '/src/assets/images/hero_dark_supply_chain_1797172555376.jpg',
-  caseStudyPreview: '/src/assets/images/case_study_dashboard_preview_1797170607282.jpg',
-} as const;

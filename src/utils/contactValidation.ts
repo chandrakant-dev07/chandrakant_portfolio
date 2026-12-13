@@ -62,3 +62,22 @@ export function buildWhatsAppInquiryUrl(
 
   return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
+
+export function buildMailtoInquiryUrl(
+  recipientEmail: string,
+  inquiry: InquiryFormData
+): string {
+  const subject = `Project Inquiry: ${inquiry.service.trim()} — ${inquiry.businessName.trim()}`;
+  const bodyLines = [
+    `Hi Chandrakant,`,
+    ``,
+    `Name: ${inquiry.name.trim()}`,
+    `Business: ${inquiry.businessName.trim()}`,
+    `Service: ${inquiry.service.trim()}`,
+    ``,
+    `Project Details:`,
+    inquiry.projectDetails.trim(),
+  ];
+
+  return `mailto:${recipientEmail.trim()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
